@@ -1109,3 +1109,30 @@ button.btn-outline-navy:hover { background: var(--navy); }
   }
   .photo-row-single { grid-template-columns: minmax(0, 280px); }
 }
+
+/* ---------- WhatsApp-kanaal ---------- */
+.contact-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.contact-icon.channel { background: #E3F4E8; }
+.contact-icon.channel svg { stroke: #25A244; }
+
+.channel-band { background: #fff; border-top: 1px solid #EEE9DD; border-bottom: 1px solid #EEE9DD; padding: 2rem 0; }
+.channel-inner { display: flex; align-items: center; gap: 1.5rem; }
+.channel-icon {
+  flex: none;
+  display: grid; place-items: center;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #E3F4E8;
+}
+.channel-icon svg { width: 28px; height: 28px; fill: none; stroke: #25A244; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.channel-text { flex: 1; color: var(--tekst-zacht); font-size: 0.95rem; }
+.channel-text strong { display: block; color: var(--navy); font-size: 1.1rem; margin-bottom: 0.2rem; }
+.channel-inner .btn { flex: none; }
+@media (max-width: 760px) {
+  .channel-inner { flex-direction: column; text-align: center; }
+}
+
+/* Contactkaarten: 3 per rij, laatste rij gecentreerd */
+.contact-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.contact-grid .contact-card { flex: 0 1 calc((100% - 3rem) / 3); }
+@media (max-width: 960px) { .contact-grid .contact-card { flex-basis: calc((100% - 1.5rem) / 2); } }
+@media (max-width: 520px) { .contact-grid .contact-card { flex-basis: 100%; } }
