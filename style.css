@@ -1136,3 +1136,4 @@ button.btn-outline-navy:hover { background: var(--navy); }
 .contact-grid .contact-card { flex: 0 1 calc((100% - 3rem) / 3); }
 @media (max-width: 960px) { .contact-grid .contact-card { flex-basis: calc((100% - 1.5rem) / 2); } }
 @media (max-width: 520px) { .contact-grid .contact-card { flex-basis: 100%; } }
+.price-list small.promo-line { color: var(--goud-dark); font-weight: 600; }
