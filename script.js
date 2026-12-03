@@ -82,6 +82,21 @@ Gewenst (eenmalig beweegmoment / maandpakket, 1 of 2 keer per week):
 
 Contactpersoon en telefoonnummer:
 `,
+  'cadeauvouchers voor mijn team':
+`Naam van het bedrijf:
+
+Aantal medewerkers / vouchers:
+
+Waarde per voucher (bv. €50, €100, €150 of een ander bedrag):
+
+Tegen wanneer heb ik de vouchers nodig:
+
+Facturatiegegevens (naam bedrijf, adres, btw-nummer):
+
+Ik stuur ons bedrijfslogo mee als bijlage.
+
+Contactpersoon en telefoonnummer:
+`,
   'een bootcamp voor bedrijven':
 `Naam van het bedrijf:
 
@@ -219,6 +234,13 @@ if (googleKnop && GOOGLE_REVIEW_LINK) {
   googleKnop.href = GOOGLE_REVIEW_LINK;
   googleKnop.hidden = false;
 }
+
+// ---------- Teksten die pas vanaf een bepaalde datum verschijnen ----------
+// Gebruik: <span data-vanaf="2027-01-01" hidden>...</span>
+document.querySelectorAll('[data-vanaf]').forEach(el => {
+  const start = new Date(el.dataset.vanaf + 'T00:00:00');
+  if (new Date() >= start) el.hidden = false;
+});
 
 // ---------- Acties met een einddatum automatisch verbergen ----------
 const vandaag = new Date();
