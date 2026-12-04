@@ -82,6 +82,17 @@ Gewenst (eenmalig beweegmoment / maandpakket, 1 of 2 keer per week):
 
 Contactpersoon en telefoonnummer:
 `,
+  'een standje op mijn event':
+`Naam van het event of de organisatie:
+
+Datum en uur:
+
+Locatie:
+
+Wat voor event (bv. sportdag, buurtfeest, bedrijfsevent) en hoeveel bezoekers ongeveer:
+
+Contactpersoon en telefoonnummer:
+`,
   'cadeauvouchers voor mijn team':
 `Naam van het bedrijf:
 
@@ -248,6 +259,13 @@ document.querySelectorAll('[data-tot]').forEach(el => {
   const einde = new Date(el.dataset.tot + 'T23:59:59');
   if (vandaag > einde) el.remove();
 });
+
+// ---------- Events: melding als er geen meer gepland zijn ----------
+const eventsLijst = document.getElementById('events-lijst');
+const eventsLeeg = document.querySelector('.events-empty');
+if (eventsLijst && eventsLeeg && eventsLijst.querySelectorAll('.event').length === 0) {
+  eventsLeeg.hidden = false;
+}
 
 // ---------- Jaartal in de footer ----------
 const jaar = document.getElementById('year');
